@@ -125,6 +125,43 @@ const subArraySumHash = (arr, k) => {
 }
 console.log('Subarray sum equals k using Hashing', subArraySumHash([1,1,1], 2) );
 // 4. Anagram string
+// Brute force method
+const anagramStringBF = (s, t) => {
+    let n1 = s.length;
+    let n2 = t.length;
+    if(n1 !== n2) return false;
+
+    let arrS = s.split('').sort().join('');
+    let arrT = t.split('').sort().join('');
+
+    return arrS === arrT;
+}
+console.log('Anagram String Brute Force', anagramStringBF('anagram', 'nagaram'));
+// Hash method
+const anagramStringHash = (s, t) => {
+    let n1 = s.length;
+    let n2 = t.length;
+    if(n1 !== n2) return false; 
+    let hashMap = new Map();
+    for(let char of s){
+        hashMap.set(char, (hashMap.get(char) || 0) + 1);
+    }
+    for(let char of t){
+        if(!hashMap.has(char)) return false;
+        hashMap.set(char, hashMap.get(char) - 1);
+        if(hashMap.get(char) === 0){
+            hashMap.delete(char);
+        }
+    }
+    return hashMap.size === 0;
+}
+console.log('Anagram String using Hashing', anagramStringHash('anagram', 'nagaram'));
+// using normal replace method
+const anagramStringReplace = (s, t) => {
+    const clean = (s) => s.replace(/[^a-z0-9]/gi, '').toLowerCase().split('').sort().join('');
+     return clean(str1) === clean(str2);
+}
+console.log('Anagram String using replace method', anagramStringReplace('anagram', 'nagaram'));
 // 5. Valid sudokuignm
 // 6. max points on a line
 // 7. longest substring without repeating characters
